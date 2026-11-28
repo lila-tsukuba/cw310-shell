@@ -1,6 +1,6 @@
 ## Create template project
 
-This repository provides a tcl script to create a Vivado project for CW305 shell.
+This repository provides a tcl script to create a Vivado project for CW310 shell.
 
 1. Clone the repository
 
@@ -11,7 +11,7 @@ vivado -source vivado/init-shell-project.tcl
 ```
 
 The following options are available for tclargs
-* --project-dir <path>: Specify the project directory (default: ./proj_shell)
+* --project-dir <path>: Specify the project directory (default: the same as the project name)
 * --project-name <name>: Specify the project name (default: proj_shell)
 * --with-mig: Enable MIG IP in generated block design (default: disabled)
 

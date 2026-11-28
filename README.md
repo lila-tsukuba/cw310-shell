@@ -88,14 +88,14 @@ Detailed information about each example is available in the [submodule repositor
 
 ### RTL implementations of AES 128-bit encryption
 
-After creating a project with the template, as described above, you can create a block design by running the following command in the Vivado Tcl console.
-```tcl
-source <path to this repo>/examples/aes128_aist_rtl/create_bd.tcl
+From the CW310 shell repository, launch Vivado with the example Tcl script to create the shell project and block design in one step.
+```bash
+vivado -source examples/aes128_aist_rtl/create_bd.tcl
 ```
 
 To run the encryption with the design, please use `CW310ShellExampleAES128BitRTL` class in the ChipWhisperer Plugin.
 
-Other RTL implementations of AES 128-bit encryption are available in `examples/aes128_googlevault_rtl` and `examples/aes128_rsm_rtl`.
+Use the `create_bd.tcl` in `examples/aes128_googlevault_rtl` or `examples/aes128_rsm_rtl` for the other RTL implementations.
 For aes128_rsm_rtl, you need to generate mask tables by running a setup script `setup_ip.sh` in the directory.
 Detailed instructions are also available in the [submodule repository](https://github.com/hal-lab-u-tokyo/sca_design_repo).
 
@@ -113,15 +113,15 @@ sh create_hls_ip.sh
 It will create an IP package in `examples/aes128_hls/hls_cw305_aes_enc`.
 The target frequency is set to 20 MHz in the script, but you can change it.
 
-After creating a project with the template, as described above, you can create a block design by running the following command in the Vivado Tcl console.
-```tcl
-source <path to this repo>/examples/aes128_hls/create_bd.tcl
+After generating the IP package, launch Vivado from the CW310 shell repository.
+```bash
+vivado -source examples/aes128_hls/create_bd.tcl
 ```
 
 To run the encryption with the design, please use `CW310ShellExampleAES128BitHLS` class in the ChipWhisperer Plugin.
 
-Another HLS implementation of AES 128-bit encryption is available in `examples/aes128_hls_rsm`, which is a protected version of the AES encryption by RSM masking scheme.
-IP package creation and block design creation are the same as the above.
+Another HLS implementation of AES 128-bit encryption is available in `examples/aes128_rsm_hls`, which is a protected version of the AES encryption by RSM masking scheme.
+Run `create_hls_ip.sh` in that example directory, then launch Vivado with `-source examples/aes128_rsm_hls/create_bd.tcl` from the CW310 shell repository.
 But don't forget to set `implementation="rsm"` argument when `con` method is called.
 
 
