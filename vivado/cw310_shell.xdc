@@ -377,10 +377,9 @@ set_input_delay -clock usb_clk -add_delay 2.000 [get_ports USB_CE_N]
 set_input_delay -clock usb_clk -add_delay 2.000 [get_ports USB_WR_N]
 set_input_delay -clock usb_clk -add_delay 2.000 [get_ports USB_TRIGGER]
 
-set_output_delay -add_delay 0.0 [get_ports USB_DATA]
 set_false_path -to [get_ports USR_LED]
 
-set_false_path -to [get_ports USB_DATA]
-set_false_path -to [get_ports USR_LED]
+set_output_delay -clock [get_clocks usb_clk] -max 0.000 [get_ports {USB_DATA[*]}]
+set_output_delay -clock [get_clocks usb_clk] -min 0.000 [get_ports {USB_DATA[*]}]
 
 set_property BITSTREAM.CONFIG.USR_ACCESS TIMESTAMP [current_design]
